@@ -4,6 +4,14 @@ class Solution(object):
         :type nums: List[int]
         :rtype: int
         """
+        seen=set()
+        for i in nums:
+            if i not in seen:
+                seen.add(i)
+            else:
+                seen.remove(i)
+        return seen.pop()
+        ''' the worst time complexity tht i tried to do 
         done=[]
         for i in nums:
             if i not in done:
@@ -12,3 +20,4 @@ class Solution(object):
                     break
                 else:
                     done.append(i)
+'''
